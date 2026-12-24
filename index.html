@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forma 3D">
+<meta name="theme-color" content="#000000">
+<title>Forma 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+            background: #000; transition: opacity .3s; z-index: 2147483647; color: #fff; font: 15px -apple-system, system-ui, sans-serif; }
+  #splash img { width: 112px; height: 112px; border-radius: 25px; }
+  #splash-track { width: 180px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.18); overflow: hidden; }
+  #splash-bar { width: 100%; height: 100%; background: #fff; transform-origin: left; transform: scaleX(.02); transition: transform .15s; }
+  #splash-msg { display: none; max-width: 80vw; text-align: center; color: #ff8a80; }
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-192.png" alt="">
+  <div id="splash-track"><div id="splash-bar"></div></div>
+  <div id="splash-msg"></div>
+</div>
+<script type="module" src="boot.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
